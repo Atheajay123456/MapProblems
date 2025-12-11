@@ -1,0 +1,63 @@
+package Map;
+
+import java.util.*;
+
+
+public class TreeMapIntro {
+	public static void main(String[] args) {
+		
+		HashMap<String,String> tm1 = new HashMap<>();
+        tm1.put("navin", "tl");
+        tm1.put("ravi", "hr");
+        tm1.put("kiran", "hr");
+        tm1.put("sravan", "manager");
+        tm1.put("pallavi", "manager");
+        tm1.put("santhosh", "manager");
+        HashMap<String,ArrayList<String>>  op = new HashMap<>();
+        for (Map.Entry<String, String> entry : tm1.entrySet()) {
+            String name = entry.getKey();
+            String role = entry.getValue();
+            op.computeIfAbsent(role,t-> new ArrayList<>()).add(name);
+        }
+//        System.out.println(op);
+        TreeMap<String,ArrayList<String>> output=new TreeMap<String,ArrayList<String>>();
+        for(String s:op.keySet()) {
+        	ArrayList<String> b=op.get(s);
+        	Collections.sort(b);
+        	output.put(s, b);
+        }
+        System.out.println(output);
+        
+//        for (Map.Entry<String, ArrayList<String>> e : op.entrySet()) {
+//            System.out.println(e.getKey()+ " : "+e.getValue());
+//        }		
+		
+		
+		
+//        HashMap<String,Integer>  op = new HashMap<>();
+//        for (Map.Entry<String, String> entry : tm1.entrySet()) {
+//            String role = entry.getValue();
+//             op.put(role, op.getOrDefault(role, 0) + 1);
+//        }
+//        System.out.println(op);
+        
+        
+//        if(op.containsKey(op)) {
+//        	int a=op.get(role);
+//        	op.put(role, ++a);
+//        }else {
+//        	op.put(role, 1);        
+//        }
+//        }
+//        System.out.println(op);
+//        
+        
+//	String [] str = {"an","ant","apple","ball","bat","dog","ox","fox"};
+//	TreeMap<Integer,ArrayList<String>> lis = new TreeMap<>();
+//	for(String s: str) {
+//		lis.computeIfAbsent(s.length(),t -> new ArrayList<String>()).add(s);
+//	}
+//	
+//	System.out.println(lis);
+}
+}
